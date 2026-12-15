@@ -1,0 +1,29 @@
+:root { --bg:#0f1115; --card:#181b22; --text:#eef0f4; --muted:#9aa3b2; --accent:#e50914; --border:#2a2f3a; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+a { color:inherit; text-decoration:none; }
+main { max-width:1100px; margin:0 auto; padding:24px 16px 64px; }
+.topbar { display:flex; justify-content:space-between; align-items:center; padding:14px 20px; border-bottom:1px solid var(--border); }
+.topbar nav { display:flex; gap:18px; align-items:center; }
+.brand { font-weight:700; font-size:18px; }
+.notice { background:#2b2410; color:#ffd98a; padding:10px 20px; font-size:14px; }
+.muted { color:var(--muted); }
+.error { color:#ff8a8a; }
+.link { background:none; border:0; color:var(--muted); cursor:pointer; font:inherit; padding:0; }
+.btn { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:10px 16px; font:inherit; font-weight:600; cursor:pointer; }
+.btn.secondary { background:#2a2f3a; }
+.btn:disabled { opacity:.5; cursor:default; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:18px; }
+.video-card { display:block; background:var(--card); border-radius:12px; overflow:hidden; border:1px solid var(--border); }
+.video-card img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; background:#000; }
+.video-card .body { padding:12px 14px; }
+.badge { display:inline-block; font-size:12px; padding:2px 8px; border-radius:99px; background:#2a2f3a; margin-top:6px; }
+.badge.free { background:#11381f; color:#7ee2a0; }
+.player { position:relative; width:100%; aspect-ratio:16/9; background:#000; border-radius:12px; overflow:hidden; }
+.player iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.stack { display:flex; flex-direction:column; gap:12px; max-width:420px; }
+input, select, textarea { background:#0b0d11; color:var(--text); border:1px solid var(--border); border-radius:8px; padding:10px 12px; font:inherit; }
+label { font-size:14px; color:var(--muted); display:flex; flex-direction:column; gap:6px; }
+table { width:100%; border-collapse:collapse; font-size:14px; }
+td, th { text-align:left; padding:8px; border-bottom:1px solid var(--border); }
