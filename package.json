@@ -2,10 +2,13 @@
   "name": "sosonline",
   "private": true,
   "description": "Builds the static web app and runs the API server that also serves it.",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
-    "build": "npm ci --prefix server --omit=dev && npm ci --prefix web && npm run build --prefix web",
+    "build": "node scripts/build.mjs",
     "start": "npm start --prefix server",
     "test": "npm test --prefix server"
-  }
+  },
+  "main": "server/start.cjs"
 }
