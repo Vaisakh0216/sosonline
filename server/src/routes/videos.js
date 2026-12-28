@@ -62,7 +62,8 @@ router.get('/:id/access', requireSession, async (req, res, next) => {
     });
 
     res.set('Cache-Control', 'no-store');
-    res.json({ playerUrl: `${env.apiPublicUrl}/player/${token}` });
+    // Path on this API; the web app prefixes its API base URL.
+    res.json({ playerPath: `/player/${token}` });
   } catch (err) {
     next(err);
   }

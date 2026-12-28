@@ -7,7 +7,7 @@
   "engines": { "node": ">=20" },
   "scripts": {
     "dev": "node --watch src/index.js",
-    "start": "node src/index.js",
+    "start": "node start.cjs",
     "test": "node --test \"test/**/*.test.js\"",
     "set-admin": "node scripts/setAdmin.js"
   },

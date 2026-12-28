@@ -96,7 +96,7 @@ export function renderPlayerPage({ nonce, youtubeVideoId, heartbeatKey, title })
     c.a=c.b=null; d=null;
   };
   function beat(){
-    fetch('/player/heartbeat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:c.k}),credentials:'omit'})
+    fetch('/api/player/heartbeat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:c.k}),credentials:'omit'})
       .then(function(r){return r.json();}).then(function(j){ if(!j.ok)stop(j.reason||'Playback stopped.'); })
       .catch(function(){});
   }

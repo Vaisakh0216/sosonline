@@ -26,7 +26,7 @@ export default function VideosPage() {
       )}
       <div className="grid">
         {videos.map((v) => (
-          <Link key={v.id} href={v.locked ? '/plans' : `/watch/${v.id}`} className="video-card">
+          <Link key={v.id} href={v.locked ? '/plans' : `/watch?id=${v.id}`} className="video-card">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={v.thumbnailUrl || ''} alt="" />
             <div className="body">

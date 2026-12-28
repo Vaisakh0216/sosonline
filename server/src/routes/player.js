@@ -42,7 +42,7 @@ function setPlayerHeaders(res, nonce) {
       "connect-src 'self'",
       "img-src 'self' data: https://i.ytimg.com",
       // Only our web app may embed the player.
-      `frame-ancestors ${env.webOrigin}`,
+      `frame-ancestors 'self'${env.webOrigin ? ` ${env.webOrigin}` : ''}`,
       "base-uri 'none'",
       "form-action 'none'",
     ].join('; '),
