@@ -15,8 +15,11 @@ export const env = {
     .split(',')
     .map((s) => s.trim())
     .filter(Boolean),
-  apiPublicUrl: process.env.API_PUBLIC_URL || 'http://localhost:4000',
-  webOrigin: process.env.WEB_ORIGIN || 'http://localhost:3000',
+  // Extra origin allowed to embed the player, only needed when the web app is
+  // served from a different origin than this API (e.g. `next dev` on :3000).
+  webOrigin: process.env.WEB_ORIGIN || '',
+  // Folder with the static web build (Next.js `output: 'export'`), served by this server.
+  webDist: process.env.WEB_DIST || new URL('../../../web/out', import.meta.url).pathname,
   razorpay: {
     keyId: process.env.RAZORPAY_KEY_ID || '',
     keySecret: process.env.RAZORPAY_KEY_SECRET || '',

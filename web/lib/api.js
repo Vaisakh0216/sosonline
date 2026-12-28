@@ -2,7 +2,8 @@
 import { auth } from './firebase';
 import { sessionStore } from './device';
 
-export const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
+// Same-origin by default: the server serves this site and the API under /api.
+export const API_URL = process.env.NEXT_PUBLIC_API_URL || '/api';
 
 export class ApiError extends Error {
   constructor(status, code, message, data) {

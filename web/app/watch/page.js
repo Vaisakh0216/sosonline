@@ -1,17 +1,21 @@
 'use client';
 import Link from 'next/link';
-import { use, useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { api, API_URL } from '@/lib/api';
 
-export default function WatchPage({ params }) {
-  const { id } = use(params);
+function Player() {
+  const id = useSearchParams().get('id');
   const [playerUrl, setPlayerUrl] = useState(null);
   const [error, setError] = useState(null);
 
   useEffect(() => {
+    if (!id) return;
     let cancelled = false;
-    api(`/videos/${id}/access`)
-      .then((d) => !cancelled && setPlayerUrl(d.playerUrl))
+    setPlayerUrl(null);
+    setError(null);
+    api(`/videos/${encodeURIComponent(id)}/access`)
+      .then((d) => !cancelled && setPlayerUrl(`${API_URL}${d.playerPath}`))
       .catch((e) => !cancelled && setError(e));
     return () => {
       cancelled = true;
@@ -20,7 +24,7 @@ export default function WatchPage({ params }) {
 
   // The player tells us when the server stops playback (signed in elsewhere, subscription ended).
   useEffect(() => {
-    const apiOrigin = new URL(API_URL).origin;
+    const apiOrigin = new URL(API_URL, window.location.href).origin;
     function onMessage(e) {
       if (e.origin === apiOrigin && e.data?.type === 'sos-player-stopped') {
         api('/auth/me').catch(() => {}); // triggers sign-out if the session was replaced
@@ -30,6 +34,7 @@ export default function WatchPage({ params }) {
     return () => window.removeEventListener('message', onMessage);
   }, []);
 
+  if (!id) return <p className="error">No video selected.</p>;
   if (error) {
     return (
       <div className="card">
@@ -50,11 +55,18 @@ export default function WatchPage({ params }) {
           allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
           allowFullScreen
           referrerPolicy="strict-origin-when-cross-origin"
-          sandbox="allow-scripts allow-same-origin allow-presentation"
         />
       ) : (
         <p className="muted" style={{ padding: 20 }}>Loading player…</p>
       )}
     </div>
+  );
+}
+
+export default function WatchPage() {
+  return (
+    <Suspense fallback={<p className="muted">Loading…</p>}>
+      <Player />
+    </Suspense>
   );
 }

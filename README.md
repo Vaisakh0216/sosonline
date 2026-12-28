@@ -27,35 +27,48 @@ web/      Next.js web app (Firebase Auth client, Razorpay Checkout)
 
 ## Setup
 
-### 1. Firebase
-1. Create a Firebase project. In **Authentication > Sign-in method** enable **Phone** and **Google**.
-2. In **Authentication > Settings > Authorized domains** add your web app domain.
-3. **Project settings > Your apps**: add a Web app and copy its config into `web/.env.local`.
-4. **Project settings > Service accounts**: generate a private key and put the JSON (one line, or base64) in `server/.env`.
+The Express server serves both the API (under `/api`) and the static web build (`web/out`), so the whole app is one Node.js process on one domain.
+
+### 1. Firebase (project `sosonline-f76c8`)
+1. **Authentication > Sign-in method**: Google is on. Turn on **Phone** too (SMS needs the Blaze plan).
+2. **Authentication > Settings > Authorized domains**: add the site's domain.
+3. The public web config is in `web/lib/firebaseConfig.js`.
+4. **Project settings > Service accounts > Generate new private key**: put the JSON (base64 is easiest) in the server env as `FIREBASE_SERVICE_ACCOUNT_BASE64`.
 
 ### 2. Razorpay
-1. Get API keys (test mode first) and put them in `server/.env`.
-2. Add a webhook to `https://<api>/webhooks/payment` with a secret, and enable these events:
+1. Put the API keys in the server env.
+2. Add a webhook to `https://<domain>/api/webhooks/payment` with a secret, and enable these events:
    `subscription.activated`, `subscription.charged`, `subscription.pending`, `subscription.halted`,
    `subscription.cancelled`, `subscription.completed`, `subscription.paused`, `subscription.resumed`.
 
-### 3. Run locally
+### 3. Deploy on Hostinger (Node.js web app from GitHub)
+| Setting | Value |
+| --- | --- |
+| Framework preset | Other |
+| Node version | 22.x |
+| Root directory | `./` |
+| Build command | `npm run build` |
+| Output directory | `web/out` |
+| Entry file | `server/start.cjs` |
+
+Environment variables: `MONGODB_URI`, `FIREBASE_SERVICE_ACCOUNT_BASE64`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`, `CORS_ORIGINS=https://<domain>`, and optionally the anti-sharing settings from `server/.env.example`.
+
+### 4. Run locally
 ```bash
-cd server && cp .env.example .env   # fill it in
-npm install && npm run dev          # API on :4000
-
-cd ../web && cp .env.example .env.local
-npm install && npm run dev          # web on :3000
+npm run build && npm start          # site + API on :4000
 ```
+For live reload, run `npm run dev --prefix server` and `npm run dev --prefix web` with `web/.env.local` from `web/.env.example`.
 
-### 4. First admin
-Sign in once, then:
+### 5. First admin
+Sign in once, then (with the server env set):
 ```bash
 cd server && npm run set-admin -- you@example.com
 ```
 Sign out and back in. The **Admin** tab lets you create plans (creates the Razorpay plan too) and register videos by pasting the unlisted YouTube link.
 
 ## API
+
+All paths below are under `/api`.
 
 | Method | Path | Purpose |
 | --- | --- | --- |

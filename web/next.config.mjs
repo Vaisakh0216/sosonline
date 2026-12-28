@@ -1,20 +1,10 @@
-const api = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  async headers() {
-    return [
-      {
-        source: '/:path*',
-        headers: [
-          { key: 'X-Frame-Options', value: 'DENY' },
-          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-          { key: 'X-Content-Type-Options', value: 'nosniff' },
-          { key: 'Permissions-Policy', value: `fullscreen=(self "${api}")` },
-        ],
-      },
-    ];
-  },
+  // Static export: the Express server in ../server serves web/out alongside the API,
+  // so the site and API share one domain on Hostinger.
+  output: 'export',
+  trailingSlash: true,
+  images: { unoptimized: true },
 };
 
 export default nextConfig;
