@@ -8,7 +8,8 @@ const PUBLIC_PATHS = ['/login'];
 
 export function Shell({ children }) {
   const { status, user, notice, dismissNotice, signOut } = useAuth();
-  const pathname = usePathname();
+  // With trailingSlash: true the pathname can end in '/', e.g. '/login/'.
+  const pathname = (usePathname() || '/').replace(/(.)\/$/, '$1');
   const router = useRouter();
 
   useEffect(() => {
